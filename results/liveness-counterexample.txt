@@ -1,0 +1,57 @@
+==============================================================================
+EXPERIMENT 4: Permanent Coordinator Failure — Safety Passes, Liveness Fails
+Command: java -cp tla2tools.jar tlc2.TLC -workers 1 -config specs/CoordinatorFailure.cfg specs/CoordinatorFailure.tla
+==============================================================================
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 30 and seed -8779371028302431261 with 1 worker on 12 cores with 5461MB heap and 64MB offheap memory [pid: 97900] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/namit/Distributed Transaction Protocol Verification/specs/CoordinatorFailure.tla
+Semantic processing of module CoordinatorFailure
+Starting... (2026-12-01 16:36:38)
+Implied-temporal checking--satisfiability problem has 2 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 16:36:38.
+Progress(8) at 2026-12-01 16:36:38: 180 states generated, 81 distinct states found, 0 states left on queue.
+Checking 2 branches of temporal properties for the complete state space with 162 total distinct states at (2026-12-01 16:36:38)
+Error: Temporal properties were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ coordAlive = TRUE
+/\ states = [n1 |-> "Working", n2 |-> "Working", n3 |-> "Working"]
+/\ coordState = "Undecided"
+/\ pc = [n1 |-> "Vote", n2 |-> "Vote", n3 |-> "Vote", coord |-> "CoordStep"]
+/\ votes = [n1 |-> "None", n2 |-> "None", n3 |-> "None"]
+
+State 2: <Vote line 81, col 15 to line 88, col 55 of module CoordinatorFailure>
+/\ coordAlive = TRUE
+/\ states = [n1 |-> "Working", n2 |-> "Working", n3 |-> "Aborted"]
+/\ coordState = "Undecided"
+/\ pc = [n1 |-> "Vote", n2 |-> "Vote", n3 |-> "Done", coord |-> "CoordStep"]
+/\ votes = [n1 |-> "None", n2 |-> "None", n3 |-> "No"]
+
+State 3: <Vote line 81, col 15 to line 88, col 55 of module CoordinatorFailure>
+/\ coordAlive = TRUE
+/\ states = [n1 |-> "Prepared", n2 |-> "Working", n3 |-> "Aborted"]
+/\ coordState = "Undecided"
+/\ pc = [n1 |-> "WaitDecision", n2 |-> "Vote", n3 |-> "Done", coord |-> "CoordStep"]
+/\ votes = [n1 |-> "Yes", n2 |-> "None", n3 |-> "No"]
+
+State 4: <CoordStep line 100, col 14 to line 109, col 45 of module CoordinatorFailure>
+/\ coordAlive = FALSE
+/\ states = [n1 |-> "Prepared", n2 |-> "Working", n3 |-> "Aborted"]
+/\ coordState = "Undecided"
+/\ pc = [n1 |-> "WaitDecision", n2 |-> "Vote", n3 |-> "Done", coord |-> "Done"]
+/\ votes = [n1 |-> "Yes", n2 |-> "None", n3 |-> "No"]
+
+State 5: <Vote line 81, col 15 to line 88, col 55 of module CoordinatorFailure>
+/\ coordAlive = FALSE
+/\ states = [n1 |-> "Prepared", n2 |-> "Prepared", n3 |-> "Aborted"]
+/\ coordState = "Undecided"
+/\ pc = [n1 |-> "WaitDecision", n2 |-> "WaitDecision", n3 |-> "Done", coord |-> "Done"]
+/\ votes = [n1 |-> "Yes", n2 |-> "Yes", n3 |-> "No"]
+
+State 6: Stuttering
+Finished checking temporal properties in 00s at 2026-12-01 16:36:38
+180 states generated, 81 distinct states found, 0 states left on queue.
+Finished in 00s at (2026-12-01 16:36:38)

@@ -1,0 +1,12 @@
+# TLA+ Toolbox and TLC runtime artifacts
+states/
+*.toolbox/
+*.old
+MC.tla
+MC.cfg
+MC_TE.tla
+MC_TE.cfg
+tla2tools.jar
+
+# OS / editor clutter
+.DS_Store

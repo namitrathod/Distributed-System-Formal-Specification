@@ -1,0 +1,113 @@
+==============================================================================
+EXPERIMENT 3A: Faulty Commit Protocol — CommitValidity Counterexample
+Command: java -cp tla2tools.jar tlc2.TLC -workers 1 -config specs/FaultyCommit.cfg specs/FaultyCommit.tla
+==============================================================================
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 105 and seed 812015626099197446 with 1 worker on 12 cores with 5461MB heap and 64MB offheap memory [pid: 97897] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/namit/Distributed Transaction Protocol Verification/specs/FaultyCommit.tla
+Semantic processing of module FaultyCommit
+Starting... (2026-12-01 16:36:36)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 16:36:36.
+Error: Invariant CommitValidity is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ states = [n1 |-> "Working", n2 |-> "Working", n3 |-> "Working"]
+/\ coordState = "Undecided"
+/\ pc = [n1 |-> "Vote", n2 |-> "Vote", n3 |-> "Vote", coord |-> "CoordDecide"]
+/\ votes = [n1 |-> "None", n2 |-> "None", n3 |-> "None"]
+
+State 2: <Vote line 73, col 15 to line 80, col 37 of module FaultyCommit>
+/\ states = [n1 |-> "Prepared", n2 |-> "Working", n3 |-> "Working"]
+/\ coordState = "Undecided"
+/\ pc = [n1 |-> "WaitDecision", n2 |-> "Vote", n3 |-> "Vote", coord |-> "CoordDecide"]
+/\ votes = [n1 |-> "Yes", n2 |-> "None", n3 |-> "None"]
+
+State 3: <Vote line 73, col 15 to line 80, col 37 of module FaultyCommit>
+/\ states = [n1 |-> "Prepared", n2 |-> "Prepared", n3 |-> "Working"]
+/\ coordState = "Undecided"
+/\ pc = [ n1 |-> "WaitDecision",
+  n2 |-> "WaitDecision",
+  n3 |-> "Vote",
+  coord |-> "CoordDecide" ]
+/\ votes = [n1 |-> "Yes", n2 |-> "Yes", n3 |-> "None"]
+
+State 4: <Vote line 73, col 15 to line 80, col 37 of module FaultyCommit>
+/\ states = [n1 |-> "Prepared", n2 |-> "Prepared", n3 |-> "Aborted"]
+/\ coordState = "Undecided"
+/\ pc = [ n1 |-> "WaitDecision",
+  n2 |-> "WaitDecision",
+  n3 |-> "Done",
+  coord |-> "CoordDecide" ]
+/\ votes = [n1 |-> "Yes", n2 |-> "Yes", n3 |-> "No"]
+
+State 5: <CoordDecide line 92, col 16 to line 98, col 47 of module FaultyCommit>
+/\ states = [n1 |-> "Prepared", n2 |-> "Prepared", n3 |-> "Aborted"]
+/\ coordState = "Commit"
+/\ pc = [n1 |-> "WaitDecision", n2 |-> "WaitDecision", n3 |-> "Done", coord |-> "Done"]
+/\ votes = [n1 |-> "Yes", n2 |-> "Yes", n3 |-> "No"]
+
+57 states generated, 29 distinct states found, 7 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 6).
+Finished in 00s at (2026-12-01 16:36:36)
+
+==============================================================================
+EXPERIMENT 3B: Faulty Commit Protocol — Atomicity Counterexample
+Command: java -cp tla2tools.jar tlc2.TLC -workers 1 -config specs/FaultyCommitAtomicity.cfg specs/FaultyCommit.tla
+==============================================================================
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 124 and seed 5021489496618629724 with 1 worker on 12 cores with 5461MB heap and 64MB offheap memory [pid: 97898] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/namit/Distributed Transaction Protocol Verification/specs/FaultyCommit.tla
+Semantic processing of module FaultyCommit
+Starting... (2026-12-01 16:36:37)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 16:36:37.
+Error: Invariant Atomicity is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ states = [n1 |-> "Working", n2 |-> "Working", n3 |-> "Working"]
+/\ coordState = "Undecided"
+/\ pc = [n1 |-> "Vote", n2 |-> "Vote", n3 |-> "Vote", coord |-> "CoordDecide"]
+/\ votes = [n1 |-> "None", n2 |-> "None", n3 |-> "None"]
+
+State 2: <Vote line 73, col 15 to line 80, col 37 of module FaultyCommit>
+/\ states = [n1 |-> "Prepared", n2 |-> "Working", n3 |-> "Working"]
+/\ coordState = "Undecided"
+/\ pc = [n1 |-> "WaitDecision", n2 |-> "Vote", n3 |-> "Vote", coord |-> "CoordDecide"]
+/\ votes = [n1 |-> "Yes", n2 |-> "None", n3 |-> "None"]
+
+State 3: <Vote line 73, col 15 to line 80, col 37 of module FaultyCommit>
+/\ states = [n1 |-> "Prepared", n2 |-> "Prepared", n3 |-> "Working"]
+/\ coordState = "Undecided"
+/\ pc = [ n1 |-> "WaitDecision",
+  n2 |-> "WaitDecision",
+  n3 |-> "Vote",
+  coord |-> "CoordDecide" ]
+/\ votes = [n1 |-> "Yes", n2 |-> "Yes", n3 |-> "None"]
+
+State 4: <Vote line 73, col 15 to line 80, col 37 of module FaultyCommit>
+/\ states = [n1 |-> "Prepared", n2 |-> "Prepared", n3 |-> "Aborted"]
+/\ coordState = "Undecided"
+/\ pc = [ n1 |-> "WaitDecision",
+  n2 |-> "WaitDecision",
+  n3 |-> "Done",
+  coord |-> "CoordDecide" ]
+/\ votes = [n1 |-> "Yes", n2 |-> "Yes", n3 |-> "No"]
+
+State 5: <CoordDecide line 92, col 16 to line 98, col 47 of module FaultyCommit>
+/\ states = [n1 |-> "Prepared", n2 |-> "Prepared", n3 |-> "Aborted"]
+/\ coordState = "Commit"
+/\ pc = [n1 |-> "WaitDecision", n2 |-> "WaitDecision", n3 |-> "Done", coord |-> "Done"]
+/\ votes = [n1 |-> "Yes", n2 |-> "Yes", n3 |-> "No"]
+
+State 6: <WaitDecision line 82, col 23 to line 88, col 58 of module FaultyCommit>
+/\ states = [n1 |-> "Committed", n2 |-> "Prepared", n3 |-> "Aborted"]
+/\ coordState = "Commit"
+/\ pc = [n1 |-> "Done", n2 |-> "WaitDecision", n3 |-> "Done", coord |-> "Done"]
+/\ votes = [n1 |-> "Yes", n2 |-> "Yes", n3 |-> "No"]
+
+67 states generated, 39 distinct states found, 9 states left on queue.
+The depth of the complete state graph search is 6.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 4).
+Finished in 00s at (2026-12-01 16:36:37)

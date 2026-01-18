@@ -1,0 +1,47 @@
+==============================================================================
+EXPERIMENT 1: Correct Two-Phase Commit (3 Concurrent Storage Participants)
+Command: java -cp tla2tools.jar tlc2.TLC -workers 1 -config specs/TwoPhaseCommit.cfg specs/TwoPhaseCommit.tla
+==============================================================================
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed -276778159961834613 with 1 worker on 12 cores with 5461MB heap and 64MB offheap memory [pid: 97895] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/namit/Distributed Transaction Protocol Verification/specs/TwoPhaseCommit.tla
+Semantic processing of module TwoPhaseCommit
+Starting... (2026-12-01 16:36:35)
+Implied-temporal checking--satisfiability problem has 3 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 16:36:35.
+Progress(8) at 2026-12-01 16:36:35: 98 states generated, 54 distinct states found, 0 states left on queue.
+Checking 3 branches of temporal properties for the complete state space with 162 total distinct states at (2026-12-01 16:36:35)
+Finished checking temporal properties in 00s at 2026-12-01 16:36:35
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.3E-16
+98 states generated, 54 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 8.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 4).
+Finished in 00s at (2026-12-01 16:36:35)
+
+==============================================================================
+EXPERIMENT 2: Correct Two-Phase Commit (2 Concurrent Storage Participants)
+Command: java -cp tla2tools.jar tlc2.TLC -workers 1 -config specs/TwoPhaseCommit2Nodes.cfg specs/TwoPhaseCommit.tla
+==============================================================================
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 68 and seed 2207139529603463544 with 1 worker on 12 cores with 5461MB heap and 64MB offheap memory [pid: 97896] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/namit/Distributed Transaction Protocol Verification/specs/TwoPhaseCommit.tla
+Semantic processing of module TwoPhaseCommit
+Starting... (2026-12-01 16:36:36)
+Implied-temporal checking--satisfiability problem has 3 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 16:36:36.
+Progress(6) at 2026-12-01 16:36:36: 27 states generated, 18 distinct states found, 0 states left on queue.
+Checking 3 branches of temporal properties for the complete state space with 54 total distinct states at (2026-12-01 16:36:36)
+Finished checking temporal properties in 00s at 2026-12-01 16:36:36
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 8.8E-18
+27 states generated, 18 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 6.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 4).
+Finished in 00s at (2026-12-01 16:36:36)
